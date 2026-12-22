@@ -1,0 +1,8 @@
+.venv/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+*.swp
+.idea/
+.vscode/

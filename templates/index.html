@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ site.title }}{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>文章</h1>
+  <p class="lede">{{ site.description }}</p>
+</section>
+{% if posts %}
+<ol class="post-list">
+  {% for post in posts %}
+  <li>
+    <time datetime="{{ post.date_iso }}">{{ post.date_display }}</time>
+    <div>
+      <a class="post-title" href="{{ root }}posts/{{ post.slug }}/">{{ post.title }}</a>
+      {% if post.sample %}<span class="badge">示例</span>{% endif %}
+      {% if post.summary %}<p class="summary">{{ post.summary }}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p class="empty">还没有文章。在 <code>posts/</code> 里新增一篇 Markdown 即可。</p>
+{% endif %}
+{% endblock %}

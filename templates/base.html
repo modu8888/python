@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+  <link rel="icon" href="{{ root }}static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ root }}static/style.css">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS" href="{{ root }}rss.xml">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="site-title" href="{{ root }}">{{ site.title }}</a>
+      {% if site.subtitle %}<p class="site-subtitle">{{ site.subtitle }}</p>{% endif %}
+      <nav class="site-nav" aria-label="站点导航">
+        <a href="{{ root }}"{% if nav == "home" %} aria-current="page"{% endif %}>文章</a>
+        <a href="{{ root }}about/"{% if nav == "about" %} aria-current="page"{% endif %}>关于</a>
+        <a href="{{ root }}rss.xml">RSS</a>
+      </nav>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+      <p>{{ site.author }} · <a href="{{ root }}rss.xml">订阅 RSS</a></p>
+    </footer>
+  </div>
+</body>
+</html>
