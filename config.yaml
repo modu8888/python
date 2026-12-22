@@ -1,0 +1,10 @@
+# 站点信息。改完后重新运行 python scripts/build.py
+title: 个人博客
+subtitle: 偶尔写一点
+author: 博主
+description: 个人随笔与记录
+# RSS 和页面里的绝对链接会用到。HTTPS 开通后保持 https
+url: https://dexianglaike.cn
+language: zh-CN
+# 首页最多列出多少篇；其余仍可通过 RSS 与文章页访问
+posts_on_index: 50

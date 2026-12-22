@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ site.title }}{% endblock %}
+{% block description %}{{ post.summary or site.description }}{% endblock %}
+{% block content %}
+<article class="post">
+  <header class="post-header">
+    <p class="kicker">
+      <time datetime="{{ post.date_iso }}">{{ post.date_display }}</time>
+      {% if post.sample %}<span class="badge">示例</span>{% endif %}
+    </p>
+    <h1>{{ post.title }}</h1>
+    {% if post.sample %}
+    <p class="sample-note">这是一篇示例文章，仅用于预览站点。正式使用前可以删除对应的 Markdown 文件。</p>
+    {% endif %}
+  </header>
+  <div class="prose">
+    {{ post.html | safe }}
+  </div>
+  <p class="back"><a href="{{ root }}">← 返回文章列表</a></p>
+</article>
+{% endblock %}
