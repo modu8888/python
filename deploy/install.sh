@@ -4,7 +4,7 @@
 #   sudo bash deploy/install.sh
 # 可选环境变量:
 #   BLOG_ROOT=/var/www/blog
-#   SERVER_NAME=example.com     # 域名或公网 IP，默认 _
+#   SERVER_NAME="dexianglaike.cn www.dexianglaike.cn"
 set -euo pipefail
 
 if [[ "${EUID}" -ne 0 ]]; then
@@ -14,7 +14,7 @@ fi
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BLOG_ROOT="${BLOG_ROOT:-/var/www/blog}"
-SERVER_NAME="${SERVER_NAME:-_}"
+SERVER_NAME="${SERVER_NAME:-dexianglaike.cn www.dexianglaike.cn}"
 NGINX_SITE="/etc/nginx/sites-available/blog"
 
 export DEBIAN_FRONTEND=noninteractive
@@ -30,7 +30,7 @@ if [[ ! -f "$BLOG_ROOT/index.html" ]]; then
 EOF
 fi
 
-sed "s/server_name _;/server_name ${SERVER_NAME};/" "$ROOT/deploy/nginx.conf" > "$NGINX_SITE"
+sed "s/server_name .*;/server_name ${SERVER_NAME};/" "$ROOT/deploy/nginx.conf" > "$NGINX_SITE"
 # 若自定义了站点目录，同步改 root
 if [[ "$BLOG_ROOT" != "/var/www/blog" ]]; then
   sed -i "s#root /var/www/blog;#root ${BLOG_ROOT};#" "$NGINX_SITE"

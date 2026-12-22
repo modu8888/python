@@ -36,9 +36,14 @@ python -m http.server 8000 --directory dist --bind 127.0.0.1
 
 服务器操作说明见 [docs/部署.md](docs/部署.md)。概要：
 
-1. 在 Ubuntu 上安装 nginx：`sudo bash deploy/install.sh`
-2. 在自己电脑上构建并同步：`bash deploy/publish.sh 用户名@服务器IP`
-3. 域名和 HTTPS 由你决定后再配置，证书和密钥不要写进本仓库
+正式域名是 `dexianglaike.cn`。
+
+1. 在阿里云解析里把 `@` 和 `www` 的 A 记录指到 ECS 公网 IP
+2. 在 Ubuntu 上安装 nginx：`sudo bash deploy/install.sh`
+3. 在自己电脑上构建并同步：`bash deploy/publish.sh 用户名@服务器IP`
+4. 解析生效后，在服务器上申请 HTTPS 证书（见部署说明）
+
+证书和密钥不要写进本仓库。
 
 本仓库不包含任何服务器密码或密钥。
 
